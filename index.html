@@ -6,7 +6,7 @@
     <title>Go創意，幸福季徵選活動</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <!-- Google Fonts: Noto Sans TC & Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -62,20 +62,10 @@
             transform: translateY(-1px);
             box-shadow: 0 10px 20px -5px rgba(225, 29, 72, 0.3);
         }
-        /* Custom scrollbar for script modal */
-        pre::-webkit-scrollbar {
-            height: 8px;
-            width: 8px;
-        }
-        pre::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
-        }
     </style>
 </head>
 <body class="text-slate-800 antialiased pb-12">
 
-    <!-- Top Banner Header -->
     <header class="w-full pt-8 pb-6 px-4 text-center relative overflow-hidden">
         <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-r from-rose-300/30 via-amber-300/30 to-emerald-300/30 blur-3xl rounded-full -z-10 pointer-events-none"></div>
         <div class="max-w-3xl mx-auto space-y-3">
@@ -93,7 +83,6 @@
 
     <main class="max-w-2xl mx-auto px-4 sm:px-6">
 
-        <!-- Main Form -->
         <form id="submissionForm" onsubmit="handleFormSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6 shadow-xl relative">
             
             <!-- 1. 上傳者姓名 -->
@@ -119,7 +108,7 @@
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                         <i class="fa-solid fa-cross"></i>
                     </div>
-                    <select id="districtPastor" required onchange="updateFilenamePreview()"
+                    <select id="districtPastor" required
                         class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition appearance-none cursor-pointer">
                         <option value="" disabled selected>請選擇您的區牧</option>
                         <option value="章魁傳道">章魁傳道</option>
@@ -147,7 +136,7 @@
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                         <i class="fa-solid fa-users"></i>
                     </div>
-                    <input type="text" id="groupName" required placeholder="例如：喜樂小組" oninput="updateFilenamePreview()"
+                    <input type="text" id="groupName" required placeholder="例如：喜樂小組"
                         class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition">
                 </div>
             </div>
@@ -161,7 +150,7 @@
                     <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                         <i class="fa-solid fa-calendar-days"></i>
                     </div>
-                    <select id="serviceTime" required onchange="updateFilenamePreview()"
+                    <select id="serviceTime" required
                         class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition appearance-none cursor-pointer">
                         <option value="" disabled selected>請選擇聚會場次</option>
                         <option value="週六晚上">週六晚上</option>
@@ -180,7 +169,9 @@
                     <label class="block text-sm font-bold text-slate-800">
                         影片上傳 <span class="text-rose-500">*</span>
                     </label>
-                    <span class="text-xs text-slate-400">支援 MP4, MOV, AVI 等常見格式</span>
+                    <span class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+                        <i class="fa-solid fa-bolt"></i> 支援 100MB+ 大影片上傳
+                    </span>
                 </div>
 
                 <!-- Dropzone Area -->
@@ -196,7 +187,7 @@
                         <div class="text-slate-700 font-semibold text-sm">
                             點擊上傳 或 將影片拖曳至此區域
                         </div>
-                        <p class="text-xs text-slate-400">建議檔大小：不超過 100MB</p>
+                        <p class="text-xs text-slate-400">支援 MP4, MOV 格式影片檔案</p>
                     </div>
 
                     <!-- Selected Video Preview Box -->
@@ -217,10 +208,10 @@
                 </div>
             </div>
 
-            <!-- Progress Bar Container (Hidden by default) -->
+            <!-- Progress Bar Container -->
             <div id="progressContainer" class="hidden space-y-2 pt-2">
                 <div class="flex justify-between text-xs font-bold text-slate-700">
-                    <span id="progressStatusText">正在讀取並處理影片...</span>
+                    <span id="progressStatusText">準備上傳影片...</span>
                     <span id="progressPercent">0%</span>
                 </div>
                 <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
@@ -228,8 +219,16 @@
                 </div>
             </div>
 
+            <!-- Detailed Error Warning Alert (Hidden by default) -->
+            <div id="errorBox" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs text-rose-700 space-y-1">
+                <div class="font-bold flex items-center gap-1.5 text-rose-800">
+                    <i class="fa-solid fa-triangle-exclamation"></i> 上傳過程發生錯誤：
+                </div>
+                <p id="errorMessageText">錯誤原因說明...</p>
+            </div>
+
             <!-- Submit Button -->
-            <div class="pt-4">
+            <div class="pt-2">
                 <button type="submit" id="submitBtn" class="w-full gradient-btn text-white font-bold py-3.5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 text-base">
                     <i class="fa-solid fa-paper-plane"></i>
                     <span>確認送出徵選影片</span>
@@ -238,16 +237,15 @@
         </form>
     </main>
 
-    <!-- Submission Success Dialog -->
     <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="glass-card bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-5 shadow-2xl animate-bounce-in">
+        <div class="glass-card bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-5 shadow-2xl">
             <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl shadow-lg">
                 <i class="fa-solid fa-circle-check"></i>
             </div>
             
             <div class="space-y-1">
                 <h3 class="text-2xl font-black text-slate-800">上傳成功！</h3>
-                <p class="text-slate-500 text-sm">感謝您的參與，徵選資料已完成儲存。</p>
+                <p class="text-slate-500 text-sm">感謝您的參與，徵選資料已寫入 Google Sheet 與 Drive。</p>
             </div>
 
             <div class="bg-slate-50 rounded-2xl p-4 text-left text-xs space-y-2 border border-slate-100">
@@ -267,10 +265,6 @@
                     <span class="text-slate-400">聚會場次：</span>
                     <span id="resTime" class="font-bold text-slate-700">--</span>
                 </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-400">Drive 影片檔名：</span>
-                    <span id="resFileName" class="font-bold text-rose-600 truncate max-w-[180px]">--</span>
-                </div>
             </div>
 
             <button type="button" onclick="closeSuccessModal()" class="w-full gradient-btn text-white font-bold py-3 px-6 rounded-xl shadow-md">
@@ -279,7 +273,6 @@
         </div>
     </div>
 
-    <!-- Message Alert Toast -->
     <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-100px] opacity-0 pointer-events-none">
         <div class="bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
             <i id="toastIcon" class="fa-solid fa-circle-info text-amber-400"></i>
@@ -289,21 +282,16 @@
 
     <script>
         // =========================================================================
-        // ⚙️ Google Apps Script Web App 網址設定處
-        // 請將下方引號內的網址替換為您的 Google Apps Script 部署網址 (Web App URL)
-        // 例如: "https://script.google.com/macros/s/AKfycbx.../exec"
+        // ⚙️ 請貼上您的 Google Apps Script 部署網址 (Web App URL)
         // =========================================================================
-        const GAS_URL = "https://script.google.com/macros/s/AKfycbyFRkDf5qcdVk53Y3pBDOu7U3My4OpO_RvQKX4aq4VMT_RIPpnrUFSs6yqe4JlAWgxRLA/exec"; 
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbx4FXqFKsrxaqwuZLCHrHMIZ0hNyhNBVf8Who3kDyD1PQKvkZh-YmZpuLLSReUQy0qFyQ/exec"; 
 
-        // Global State Variables
         let currentFile = null;
 
         window.onload = function() {
-            updateFilenamePreview();
             setupDragAndDrop();
         };
 
-        // UI Toast Message Alert Function
         function showToast(msg, icon = 'fa-circle-info text-amber-400') {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toastMsg');
@@ -316,10 +304,9 @@
             
             setTimeout(() => {
                 toast.classList.add('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');
-            }, 3500);
+            }, 4000);
         }
 
-        // Filename Auto Generator: 小組名稱_區牧_聚會場次
         function getDriveFileName() {
             const pastor = document.getElementById('districtPastor').value || '區牧';
             const group = document.getElementById('groupName').value.trim() || '小組名稱';
@@ -336,15 +323,6 @@
             return `${group}_${pastor}_${service}${ext}`;
         }
 
-        function updateFilenamePreview() {
-            const filename = getDriveFileName();
-            const targetElem = document.getElementById('targetFilename');
-            if (targetElem) {
-                targetElem.innerText = filename;
-            }
-        }
-
-        // File Selection and Drag & Drop
         function handleFileSelect(e) {
             const files = e.target.files;
             if (files && files.length > 0) {
@@ -356,13 +334,8 @@
             const dropzone = document.getElementById('dropzone');
 
             ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-                dropzone.addEventListener(eventName, preventDefaults, false);
+                dropzone.addEventListener(eventName, (e) => { e.preventDefault(); e.stopPropagation(); }, false);
             });
-
-            function preventDefaults(e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
 
             ['dragenter', 'dragover'].forEach(eventName => {
                 dropzone.addEventListener(eventName, () => dropzone.classList.add('border-rose-500', 'bg-rose-50/50'), false);
@@ -373,8 +346,7 @@
             });
 
             dropzone.addEventListener('drop', (e) => {
-                const dt = e.dataTransfer;
-                const files = dt.files;
+                const files = e.dataTransfer.files;
                 if (files && files.length > 0) {
                     processVideoFile(files[0]);
                 }
@@ -382,14 +354,15 @@
         }
 
         function processVideoFile(file) {
+            hideError();
             if (!file.type.startsWith('video/')) {
-                showToast("請選擇有效的影片格式檔案！", "fa-triangle-exclamation text-rose-400");
+                showToast("請選擇有效的影片格式檔案 (如 MP4, MOV)！", "fa-triangle-exclamation text-rose-400");
                 return;
             }
 
+            const sizeInMB = file.size / (1024 * 1024);
             currentFile = file;
 
-            // Update UI preview
             document.getElementById('uploadPrompt').classList.add('hidden');
             document.getElementById('videoPreviewBox').classList.remove('hidden');
 
@@ -397,9 +370,7 @@
             videoPreview.src = URL.createObjectURL(file);
 
             document.getElementById('videoFileName').innerText = file.name;
-            document.getElementById('videoFileSize').innerText = (file.size / (1024 * 1024)).toFixed(2) + " MB";
-
-            updateFilenamePreview();
+            document.getElementById('videoFileSize').innerText = sizeInMB.toFixed(2) + " MB";
         }
 
         function clearFileSelection(e) {
@@ -409,12 +380,28 @@
             document.getElementById('uploadPrompt').classList.remove('hidden');
             document.getElementById('videoPreviewBox').classList.add('hidden');
             document.getElementById('videoPreview').src = '';
-            updateFilenamePreview();
+            hideError();
         }
 
-        // Form Submission Logic
+        function showError(msg) {
+            const errorBox = document.getElementById('errorBox');
+            const errorText = document.getElementById('errorMessageText');
+            errorText.innerText = msg;
+            errorBox.classList.remove('hidden');
+        }
+
+        function hideError() {
+            document.getElementById('errorBox').classList.add('hidden');
+        }
+
         async function handleFormSubmit(e) {
             e.preventDefault();
+            hideError();
+
+            if (!GAS_URL || !GAS_URL.startsWith('http') || GAS_URL.includes("AKfycb...")) {
+                showError("未設定有效的 Google Apps Script 網址 (GAS_URL)，請在 index.html 程式碼中填入您的部署網址。");
+                return;
+            }
 
             if (!currentFile) {
                 showToast("請選擇要上傳的影片檔案！", "fa-triangle-exclamation text-rose-400");
@@ -438,56 +425,65 @@
             progressContainer.classList.remove('hidden');
 
             try {
-                // Step 1: Read File to Base64
-                progressStatusText.innerText = "正在編碼與準備影片資料...";
-                updateProgress(20, progressBar, progressPercent);
+                // 步驟 1：向 GAS 請求 Google Drive Resumable Upload 通道網址
+                progressStatusText.innerText = "正在建立 Google Drive 上傳通道...";
+                updateProgress(5, progressBar, progressPercent);
 
-                const base64Data = await convertFileToBase64(currentFile, (pct) => {
-                    updateProgress(20 + Math.floor(pct * 0.5), progressBar, progressPercent);
+                const sessionResp = await fetch(GAS_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: "createUploadUrl",
+                        fileName: driveFileName,
+                        fileType: currentFile.type,
+                        fileSize: currentFile.size
+                    })
                 });
 
-                const payload = {
-                    submitterName,
-                    districtPastor,
-                    groupName,
-                    serviceTime,
-                    driveFileName,
-                    fileData: base64Data,
-                    fileType: currentFile.type
-                };
+                const sessionData = await sessionResp.json();
+                if (sessionData.result !== 'success' || !sessionData.uploadUrl) {
+                    throw new Error(sessionData.message || "無法取得 Google Drive 上傳通道網址。");
+                }
 
-                // Step 2: Send data
-                updateProgress(75, progressBar, progressPercent);
+                // 步驟 2：利用 XMLHttpRequest 直接將影片上傳至 Google Drive (支援 100MB+，含進度條)
+                progressStatusText.innerText = "正在上傳影片至 Google Drive...";
                 
-                const isConfigured = GAS_URL && GAS_URL.trim().length > 0 && GAS_URL.startsWith('http');
+                const driveUploadResult = await uploadFileToDrive(sessionData.uploadUrl, currentFile, (pct) => {
+                    const scaledPct = Math.min(95, 5 + Math.floor(pct * 0.90));
+                    updateProgress(scaledPct, progressBar, progressPercent);
+                });
 
-                progressStatusText.innerText = isConfigured ? "正在上傳至 Google Drive 與 Sheets..." : "展示模擬模式處理中...";
+                const uploadedFileId = driveUploadResult.id;
 
-                if (isConfigured) {
-                    // Send to Google Apps Script
-                    const response = await fetch(GAS_URL, {
-                        method: 'POST',
-                        body: JSON.stringify(payload)
-                    });
+                // 步驟 3：影片上傳完成，通知 GAS 寫入 Google Sheet
+                progressStatusText.innerText = "正在寫入 Google Sheet 紀錄...";
+                updateProgress(98, progressBar, progressPercent);
 
-                    const resData = await response.json();
-                    if (resData.result === 'success') {
-                        updateProgress(100, progressBar, progressPercent);
-                        showSuccessModal(payload);
-                    } else {
-                        throw new Error(resData.message || "伺服器儲存失敗");
-                    }
-                } else {
-                    // Simulated Mode when GAS_URL is not set
-                    await new Promise(resolve => setTimeout(resolve, 1500));
+                const recordResp = await fetch(GAS_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: "recordToSheet",
+                        submitterName,
+                        districtPastor,
+                        groupName,
+                        serviceTime,
+                        driveFileName,
+                        fileId: uploadedFileId
+                    })
+                });
+
+                const recordData = await recordResp.json();
+                if (recordData.result === 'success') {
                     updateProgress(100, progressBar, progressPercent);
-                    showSuccessModal(payload);
-                    showToast("目前為展示模式，請在程式碼中設定 GAS_URL", "fa-triangle-exclamation text-amber-400");
+                    showSuccessModal({ submitterName, districtPastor, groupName, serviceTime });
+                } else {
+                    throw new Error(recordData.message || "無法將資料寫入 Google Sheet。");
                 }
 
             } catch (err) {
-                console.error(err);
-                showToast("上傳失敗：" + (err.message || "發生未知錯誤"), "fa-triangle-exclamation text-rose-400");
+                console.error("Upload process failed:", err);
+                let failMsg = err.message || "發生未知錯誤。";
+                showError(failMsg);
+                showToast("上傳失敗，請檢查錯誤說明！", "fa-triangle-exclamation text-rose-400");
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
@@ -503,22 +499,34 @@
             textElem.innerText = percent + '%';
         }
 
-        // Read File as Base64 String
-        function convertFileToBase64(file, onProgress) {
+        function uploadFileToDrive(uploadUrl, file, onProgress) {
             return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => {
-                    const base64String = reader.result.split(',')[1];
-                    resolve(base64String);
-                };
-                reader.onerror = error => reject(error);
-                reader.onprogress = (event) => {
-                    if (event.lengthComputable && onProgress) {
-                        const percent = Math.round((event.loaded / event.total) * 100);
+                const xhr = new XMLHttpRequest();
+                xhr.open('PUT', uploadUrl, true);
+                xhr.setRequestHeader('Content-Type', file.type);
+
+                xhr.upload.onprogress = (e) => {
+                    if (e.lengthComputable && onProgress) {
+                        const percent = Math.round((e.loaded / e.total) * 100);
                         onProgress(percent);
                     }
                 };
-                reader.readAsDataURL(file);
+
+                xhr.onload = () => {
+                    if (xhr.status === 200 || xhr.status === 201) {
+                        try {
+                            const res = JSON.parse(xhr.responseText);
+                            resolve(res);
+                        } catch (err) {
+                            reject(new Error("解析 Drive 上傳結果失敗。"));
+                        }
+                    } else {
+                        reject(new Error(`影片上傳至 Drive 失敗 (HTTP ${xhr.status})`));
+                    }
+                };
+
+                xhr.onerror = () => reject(new Error("網路連線異常，影片上傳中斷。"));
+                xhr.send(file);
             });
         }
 
@@ -527,14 +535,12 @@
             document.getElementById('resPastor').innerText = data.districtPastor;
             document.getElementById('resGroup').innerText = data.groupName;
             document.getElementById('resTime').innerText = data.serviceTime;
-            document.getElementById('resFileName').innerText = data.driveFileName;
 
             document.getElementById('successModal').classList.remove('hidden');
         }
 
         function closeSuccessModal() {
             document.getElementById('successModal').classList.add('hidden');
-            // Reset Form
             document.getElementById('submissionForm').reset();
             clearFileSelection();
         }
