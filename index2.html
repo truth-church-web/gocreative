@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go創意，幸福季徵選活動</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f5 50%, #f0fdf4 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #e11d48 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+            transition: all 0.3s ease;
+        }
+        .gradient-btn:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -5px rgba(225, 29, 72, 0.3);
+        }
+        /* Custom scrollbar for script modal */
+        pre::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+    <!-- Top Banner Header -->
+    <header class="w-full pt-8 pb-6 px-4 text-center relative overflow-hidden">
+        <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-r from-rose-300/30 via-amber-300/30 to-emerald-300/30 blur-3xl rounded-full -z-10 pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto space-y-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold tracking-wide uppercase shadow-sm">
+                <i class="fa-solid fa-sparkles"></i> 幸福季精彩紀錄
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+                <span class="gradient-text">Go創意，幸福季</span>徵選活動
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto font-medium">
+                邀請各小組拍下精彩影片！填寫資料並上傳影片，將美好的幸福成果留存分享。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-4 sm:px-6">
+
+        <!-- Main Form -->
+        <form id="submissionForm" onsubmit="handleFormSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-10 space-y-6 shadow-xl relative">
+            
+            <!-- 1. 上傳者姓名 -->
+            <div class="space-y-2">
+                <label for="submitterName" class="block text-sm font-bold text-slate-800">
+                    上傳者姓名 <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <input type="text" id="submitterName" required placeholder="請輸入您的真實姓名"
+                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition">
+                </div>
+            </div>
+
+            <!-- 2. 區牧 (下拉選單) -->
+            <div class="space-y-2">
+                <label for="districtPastor" class="block text-sm font-bold text-slate-800">
+                    區牧 <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-cross"></i>
+                    </div>
+                    <select id="districtPastor" required onchange="updateFilenamePreview()"
+                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition appearance-none cursor-pointer">
+                        <option value="" disabled selected>請選擇您的區牧</option>
+                        <option value="章魁傳道">章魁傳道</option>
+                        <option value="淑蘋傳道">淑蘋傳道</option>
+                        <option value="維平傳道">維平傳道</option>
+                        <option value="玲霈傳道">玲霈傳道</option>
+                        <option value="盈欣傳道">盈欣傳道</option>
+                        <option value="杏梅傳道">杏梅傳道</option>
+                        <option value="育淇傳道">育淇傳道</option>
+                        <option value="綺苓傳道">綺苓傳道</option>
+                        <option value="陳澤傳道">陳澤傳道</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 小組名稱 -->
+            <div class="space-y-2">
+                <label for="groupName" class="block text-sm font-bold text-slate-800">
+                    小組名稱 <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <input type="text" id="groupName" required placeholder="例如：喜樂小組" oninput="updateFilenamePreview()"
+                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition">
+                </div>
+            </div>
+
+            <!-- 4. 小組參加聚會的場次 -->
+            <div class="space-y-2">
+                <label for="serviceTime" class="block text-sm font-bold text-slate-800">
+                    小組參加聚會的場次 <span class="text-rose-500">*</span>
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <select id="serviceTime" required onchange="updateFilenamePreview()"
+                        class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 text-sm transition appearance-none cursor-pointer">
+                        <option value="" disabled selected>請選擇聚會場次</option>
+                        <option value="週六晚上">週六晚上</option>
+                        <option value="週日上午">週日上午</option>
+                        <option value="週日下午">週日下午</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 影片上傳區塊 -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="block text-sm font-bold text-slate-800">
+                        影片上傳 <span class="text-rose-500">*</span>
+                    </label>
+                    <span class="text-xs text-slate-400">支援 MP4, MOV, AVI 等常見格式</span>
+                </div>
+
+                <!-- Dropzone Area -->
+                <div id="dropzone" onclick="document.getElementById('videoFile').click()"
+                    class="border-2 border-dashed border-slate-300 hover:border-rose-400 bg-slate-50/50 hover:bg-rose-50/30 rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition flex flex-col items-center justify-center group relative overflow-hidden">
+                    
+                    <input type="file" id="videoFile" accept="video/*" class="hidden" onchange="handleFileSelect(event)" required>
+                    
+                    <div id="uploadPrompt" class="space-y-2">
+                        <div class="w-14 h-14 rounded-full bg-rose-100 group-hover:bg-rose-200 text-rose-600 flex items-center justify-center mx-auto transition transform group-hover:scale-110">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                        </div>
+                        <div class="text-slate-700 font-semibold text-sm">
+                            點擊上傳 或 將影片拖曳至此區域
+                        </div>
+                        <p class="text-xs text-slate-400">建議檔大小：不超過 100MB</p>
+                    </div>
+
+                    <!-- Selected Video Preview Box -->
+                    <div id="videoPreviewBox" class="hidden w-full space-y-3">
+                        <div class="relative rounded-xl overflow-hidden bg-black max-h-52 flex items-center justify-center">
+                            <video id="videoPreview" controls class="max-h-52 w-full object-contain"></video>
+                        </div>
+                        <div class="flex items-center justify-between text-left text-xs bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
+                            <div class="truncate max-w-[200px] sm:max-w-xs">
+                                <p class="font-bold text-slate-800 truncate" id="videoFileName">file.mp4</p>
+                                <p class="text-slate-400" id="videoFileSize">0 MB</p>
+                            </div>
+                            <button type="button" onclick="clearFileSelection(event)" class="text-rose-500 hover:text-rose-700 font-semibold p-1 hover:bg-rose-50 rounded-lg transition">
+                                <i class="fa-solid fa-trash-can mr-1"></i>移除重新選取
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar Container (Hidden by default) -->
+            <div id="progressContainer" class="hidden space-y-2 pt-2">
+                <div class="flex justify-between text-xs font-bold text-slate-700">
+                    <span id="progressStatusText">正在讀取並處理影片...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-gradient-to-r from-rose-500 to-amber-500 h-2.5 rounded-full transition-all duration-300 w-0"></div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button type="submit" id="submitBtn" class="w-full gradient-btn text-white font-bold py-3.5 px-6 rounded-xl shadow-lg flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>確認送出徵選影片</span>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Submission Success Dialog -->
+    <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-5 shadow-2xl animate-bounce-in">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl shadow-lg">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            
+            <div class="space-y-1">
+                <h3 class="text-2xl font-black text-slate-800">上傳成功！</h3>
+                <p class="text-slate-500 text-sm">感謝您的參與，徵選資料已完成儲存。</p>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-4 text-left text-xs space-y-2 border border-slate-100">
+                <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+                    <span class="text-slate-400">上傳者：</span>
+                    <span id="resName" class="font-bold text-slate-700">--</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+                    <span class="text-slate-400">區牧：</span>
+                    <span id="resPastor" class="font-bold text-slate-700">--</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+                    <span class="text-slate-400">小組名稱：</span>
+                    <span id="resGroup" class="font-bold text-slate-700">--</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/60 pb-1.5">
+                    <span class="text-slate-400">聚會場次：</span>
+                    <span id="resTime" class="font-bold text-slate-700">--</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Drive 影片檔名：</span>
+                    <span id="resFileName" class="font-bold text-rose-600 truncate max-w-[180px]">--</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeSuccessModal()" class="w-full gradient-btn text-white font-bold py-3 px-6 rounded-xl shadow-md">
+                繼續上傳下一筆
+            </button>
+        </div>
+    </div>
+
+    <!-- Message Alert Toast -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-100px] opacity-0 pointer-events-none">
+        <div class="bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-amber-400"></i>
+            <span id="toastMsg">提示訊息</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // ⚙️ Google Apps Script Web App 網址設定處
+        // 請將下方引號內的網址替換為您的 Google Apps Script 部署網址 (Web App URL)
+        // 例如: "https://script.google.com/macros/s/AKfycbx.../exec"
+        // =========================================================================
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyFRkDf5qcdVk53Y3pBDOu7U3My4OpO_RvQKX4aq4VMT_RIPpnrUFSs6yqe4JlAWgxRLA/exec"; 
+
+        // Global State Variables
+        let currentFile = null;
+
+        window.onload = function() {
+            updateFilenamePreview();
+            setupDragAndDrop();
+        };
+
+        // UI Toast Message Alert Function
+        function showToast(msg, icon = 'fa-circle-info text-amber-400') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const toastIcon = document.getElementById('toastIcon');
+            
+            toastMsg.innerText = msg;
+            toastIcon.className = `fa-solid ${icon}`;
+            
+            toast.classList.remove('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-100px]', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Filename Auto Generator: 小組名稱_區牧_聚會場次
+        function getDriveFileName() {
+            const pastor = document.getElementById('districtPastor').value || '區牧';
+            const group = document.getElementById('groupName').value.trim() || '小組名稱';
+            const service = document.getElementById('serviceTime').value || '聚會場次';
+            
+            let ext = '.mp4';
+            if (currentFile && currentFile.name) {
+                const parts = currentFile.name.split('.');
+                if (parts.length > 1) {
+                    ext = '.' + parts.pop();
+                }
+            }
+
+            return `${group}_${pastor}_${service}${ext}`;
+        }
+
+        function updateFilenamePreview() {
+            const filename = getDriveFileName();
+            const targetElem = document.getElementById('targetFilename');
+            if (targetElem) {
+                targetElem.innerText = filename;
+            }
+        }
+
+        // File Selection and Drag & Drop
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files && files.length > 0) {
+                processVideoFile(files[0]);
+            }
+        }
+
+        function setupDragAndDrop() {
+            const dropzone = document.getElementById('dropzone');
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, () => dropzone.classList.add('border-rose-500', 'bg-rose-50/50'), false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, () => dropzone.classList.remove('border-rose-500', 'bg-rose-50/50'), false);
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                if (files && files.length > 0) {
+                    processVideoFile(files[0]);
+                }
+            });
+        }
+
+        function processVideoFile(file) {
+            if (!file.type.startsWith('video/')) {
+                showToast("請選擇有效的影片格式檔案！", "fa-triangle-exclamation text-rose-400");
+                return;
+            }
+
+            currentFile = file;
+
+            // Update UI preview
+            document.getElementById('uploadPrompt').classList.add('hidden');
+            document.getElementById('videoPreviewBox').classList.remove('hidden');
+
+            const videoPreview = document.getElementById('videoPreview');
+            videoPreview.src = URL.createObjectURL(file);
+
+            document.getElementById('videoFileName').innerText = file.name;
+            document.getElementById('videoFileSize').innerText = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+            updateFilenamePreview();
+        }
+
+        function clearFileSelection(e) {
+            if(e) e.stopPropagation();
+            currentFile = null;
+            document.getElementById('videoFile').value = '';
+            document.getElementById('uploadPrompt').classList.remove('hidden');
+            document.getElementById('videoPreviewBox').classList.add('hidden');
+            document.getElementById('videoPreview').src = '';
+            updateFilenamePreview();
+        }
+
+        // Form Submission Logic
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            if (!currentFile) {
+                showToast("請選擇要上傳的影片檔案！", "fa-triangle-exclamation text-rose-400");
+                return;
+            }
+
+            const submitterName = document.getElementById('submitterName').value.trim();
+            const districtPastor = document.getElementById('districtPastor').value;
+            const groupName = document.getElementById('groupName').value.trim();
+            const serviceTime = document.getElementById('serviceTime').value;
+            const driveFileName = getDriveFileName();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressStatusText = document.getElementById('progressStatusText');
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            progressContainer.classList.remove('hidden');
+
+            try {
+                // Step 1: Read File to Base64
+                progressStatusText.innerText = "正在編碼與準備影片資料...";
+                updateProgress(20, progressBar, progressPercent);
+
+                const base64Data = await convertFileToBase64(currentFile, (pct) => {
+                    updateProgress(20 + Math.floor(pct * 0.5), progressBar, progressPercent);
+                });
+
+                const payload = {
+                    submitterName,
+                    districtPastor,
+                    groupName,
+                    serviceTime,
+                    driveFileName,
+                    fileData: base64Data,
+                    fileType: currentFile.type
+                };
+
+                // Step 2: Send data
+                updateProgress(75, progressBar, progressPercent);
+                
+                const isConfigured = GAS_URL && GAS_URL.trim().length > 0 && GAS_URL.startsWith('http');
+
+                progressStatusText.innerText = isConfigured ? "正在上傳至 Google Drive 與 Sheets..." : "展示模擬模式處理中...";
+
+                if (isConfigured) {
+                    // Send to Google Apps Script
+                    const response = await fetch(GAS_URL, {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+
+                    const resData = await response.json();
+                    if (resData.result === 'success') {
+                        updateProgress(100, progressBar, progressPercent);
+                        showSuccessModal(payload);
+                    } else {
+                        throw new Error(resData.message || "伺服器儲存失敗");
+                    }
+                } else {
+                    // Simulated Mode when GAS_URL is not set
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    updateProgress(100, progressBar, progressPercent);
+                    showSuccessModal(payload);
+                    showToast("目前為展示模式，請在程式碼中設定 GAS_URL", "fa-triangle-exclamation text-amber-400");
+                }
+
+            } catch (err) {
+                console.error(err);
+                showToast("上傳失敗：" + (err.message || "發生未知錯誤"), "fa-triangle-exclamation text-rose-400");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                setTimeout(() => {
+                    progressContainer.classList.add('hidden');
+                    updateProgress(0, progressBar, progressPercent);
+                }, 1000);
+            }
+        }
+
+        function updateProgress(percent, barElem, textElem) {
+            barElem.style.width = percent + '%';
+            textElem.innerText = percent + '%';
+        }
+
+        // Read File as Base64 String
+        function convertFileToBase64(file, onProgress) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64String = reader.result.split(',')[1];
+                    resolve(base64String);
+                };
+                reader.onerror = error => reject(error);
+                reader.onprogress = (event) => {
+                    if (event.lengthComputable && onProgress) {
+                        const percent = Math.round((event.loaded / event.total) * 100);
+                        onProgress(percent);
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function showSuccessModal(data) {
+            document.getElementById('resName').innerText = data.submitterName;
+            document.getElementById('resPastor').innerText = data.districtPastor;
+            document.getElementById('resGroup').innerText = data.groupName;
+            document.getElementById('resTime').innerText = data.serviceTime;
+            document.getElementById('resFileName').innerText = data.driveFileName;
+
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            // Reset Form
+            document.getElementById('submissionForm').reset();
+            clearFileSelection();
+        }
+    </script>
+</body>
+</html>
